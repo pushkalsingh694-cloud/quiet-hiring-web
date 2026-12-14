@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Mail, Phone, MessageCircle, ArrowUpRight } from "lucide-react";
+import { Mail, ArrowUpRight } from "lucide-react";
 
 export default function Footer() {
   return (
@@ -55,26 +55,6 @@ export default function Footer() {
               Get in Touch
             </h3>
             <ul className="mt-4 space-y-3 text-sm">
-              <li>
-                <a
-                  href="https://wa.me/919918863106"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 text-neutral-300 transition-colors hover:text-[#D91414]"
-                >
-                  <MessageCircle className="h-4 w-4 text-[#D91414]" />
-                  WhatsApp Support
-                </a>
-              </li>
-              <li>
-                <a
-                  href="tel:+919918863106"
-                  className="inline-flex items-center gap-2.5 text-neutral-300 transition-colors hover:text-[#D91414]"
-                >
-                  <Phone className="h-4 w-4 text-[#D91414]" />
-                  +91 99188 63106
-                </a>
-              </li>
               <li>
                 <a
                   href="mailto:quiethiring@gmail.com"

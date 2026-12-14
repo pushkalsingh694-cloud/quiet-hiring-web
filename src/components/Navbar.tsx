@@ -123,7 +123,7 @@ export default function Navbar() {
               className="flex w-full items-center justify-center gap-2 rounded-full bg-[#D91414] px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#b30f0f]"
             >
               <MessageCircle className="h-4 w-4" />
-              Contact on WhatsApp
+              Contact us
             </Link>
           </div>
         </div>

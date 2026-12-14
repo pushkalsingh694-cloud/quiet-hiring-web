@@ -105,7 +105,7 @@ export default function AboutPage() {
                 </h2>
                 <p className="mt-3 text-sm leading-relaxed text-neutral-600">
                   No confusing portals or automated rejections. Reach out
-                  directly to our team via WhatsApp, phone, or email.
+                  directly to our team by email.
                 </p>
               </div>
             </ScrollReveal>
@@ -124,13 +124,11 @@ export default function AboutPage() {
               </div>
               <div className="flex flex-wrap gap-3">
                 <a
-                  href="https://wa.me/919918863106"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="mailto:quiethiring@gmail.com"
                   className="inline-flex items-center gap-2 rounded-full bg-[#D91414] px-6 py-3 text-sm font-bold text-white transition-all hover:bg-[#b30f0f]"
                 >
                   <MessageCircle className="h-4 w-4" />
-                  Contact on WhatsApp
+                  Contact us
                 </a>
                 <Link
                   href="/companies"

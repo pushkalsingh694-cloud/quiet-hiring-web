@@ -43,7 +43,7 @@ const SERVICES = [
   {
     title: "Profile & CV Guidance",
     description:
-      "Share your resume on WhatsApp and get simple, practical feedback before applying.",
+      "Email your resume and get simple, practical feedback before applying.",
   },
   {
     title: "Interview & Next-Step Support",
@@ -56,7 +56,7 @@ const THREE_STEPS = [
   {
     step: "Step 1",
     title: "Contact Quiet Hiring",
-    description: "Reach out via WhatsApp, phone, or email and share your CV.",
+    description: "Reach out by email and share your CV.",
     scene: "chat",
   },
   {
@@ -105,13 +105,11 @@ export default function HomePage() {
 
               <div className="animate-fade-in-up mt-9 flex flex-col items-center justify-center gap-4 sm:flex-row lg:justify-start">
                 <a
-                  href="https://wa.me/919918863106"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="mailto:quiethiring@gmail.com"
                   className="inline-flex w-full items-center justify-center gap-2.5 rounded-full bg-[#D91414] px-7 py-3.5 text-sm font-bold text-white shadow-lg shadow-red-600/20 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#b30f0f] hover:shadow-xl sm:w-auto"
                 >
                   <MessageCircle className="h-5 w-5" />
-                  Contact on WhatsApp
+                  Contact us
                 </a>
                 <Link
                   href="/companies"
@@ -133,7 +131,7 @@ export default function HomePage() {
                 </span>
                 <span className="flex items-center gap-2">
                   <CheckCircle2 className="h-4 w-4 text-[#D91414]" />
-                  Direct WhatsApp Support
+                  Email Support
                 </span>
               </div>
             </div>
@@ -394,7 +392,7 @@ export default function HomePage() {
               { value: "₹0", label: "Candidate Placement Fee", icon: Award },
               { value: "15+", label: "Featured Organisations", icon: Briefcase },
               { value: "100%", label: "Free Job Assistance", icon: UserCheck },
-              { value: "Fast", label: "Direct WhatsApp Support", icon: Clock },
+              { value: "Fast", label: "Email Support", icon: Clock },
             ].map((stat, idx) => {
               const Icon = stat.icon;
               return (
@@ -507,7 +505,7 @@ export default function HomePage() {
               },
               {
                 q: "How do I share my CV with Quiet Hiring?",
-                a: "Simply click the 'Contact on WhatsApp' button or email us at quiethiring@gmail.com with your updated resume.",
+                a: "Email your updated resume to quiethiring@gmail.com.",
               },
               {
                 q: "Which types of companies do you feature?",
@@ -515,7 +513,7 @@ export default function HomePage() {
               },
               {
                 q: "Do I need to create an account on the website?",
-                a: "No account or login is required. You can connect directly with our team via WhatsApp, phone, or email.",
+                a: "No account or login is required. You can connect directly with our team by email.",
               },
             ].map((faq, idx) => (
               <ScrollReveal key={faq.q} delay={idx * 80}>
@@ -556,13 +554,11 @@ export default function HomePage() {
               </p>
               <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
                 <a
-                  href="https://wa.me/919918863106"
-                  target="_blank"
-                  rel="noopener noreferrer"
+                  href="mailto:quiethiring@gmail.com"
                   className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-white px-8 py-3.5 text-sm font-bold text-[#141414] shadow-lg transition-all duration-300 hover:-translate-y-0.5 hover:bg-neutral-100 sm:w-auto"
                 >
                   <MessageCircle className="h-5 w-5 text-[#D91414]" />
-                  Chat on WhatsApp
+                  Email us
                 </a>
                 <Link
                   href="/contact"

@@ -69,11 +69,16 @@ export default function Footer() {
         </div>
 
         {/* Bottom Bar */}
-        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-neutral-800 pt-8 text-xs text-neutral-500 sm:flex-row">
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-neutral-800 pt-8 text-center text-xs text-neutral-400 sm:flex-row">
           <p>© {new Date().getFullYear()} Quiet Hiring. All rights reserved.</p>
-          <p className="text-center sm:text-right">
-            Independent Job Assistance Platform • Zero Placement Fee for Candidates
-          </p>
+          <nav aria-label="Legal" className="flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-neutral-300">
+            <Link href="/terms-and-conditions" className="hover:text-white hover:underline">
+              Terms &amp; Conditions
+            </Link>
+            <Link href="/privacy-policy" className="hover:text-white hover:underline">
+              Privacy Policy
+            </Link>
+          </nav>
         </div>
       </div>
     </footer>

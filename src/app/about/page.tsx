@@ -1,14 +1,15 @@
+import { pageMetadata } from "@/seo";
 import CareerScene from "@/components/CareerScene";
 import CareerGuide from "@/components/CareerGuide";
 import Link from "next/link";
 import { ShieldCheck, Users, Target, MessageCircle, ArrowRight } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
 
-export const metadata = {
-  title: "About Us | Quit Hiring",
-  description:
-    "Learn about Quiet Hiring — an independent job assistance platform helping candidates discover opportunities with zero placement fee.",
-};
+export const metadata = pageMetadata(
+  "/about",
+  "About Quiet Hiring",
+  "Learn how Quiet Hiring reviews candidate profiles, shares relevant job openings and supports interview preparation for free.",
+);
 
 export default function AboutPage() {
   return (
@@ -68,9 +69,9 @@ export default function AboutPage() {
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-[#D91414]">
                   <ShieldCheck className="h-6 w-6" />
                 </div>
-                <h2 className="mt-5 text-xl font-bold text-[#141414]">
+                <h3 className="mt-5 text-xl font-bold text-[#141414]">
                   Zero Placement Fee
-                </h2>
+                </h3>
                 <p className="mt-3 text-sm leading-relaxed text-neutral-600">
                   Our candidate job assistance service is 100% free. We do not
                   charge candidates any registration, consultation, or placement
@@ -84,9 +85,9 @@ export default function AboutPage() {
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-[#141414] text-white">
                   <Target className="h-6 w-6" />
                 </div>
-                <h2 className="mt-5 text-xl font-bold text-[#141414]">
+                <h3 className="mt-5 text-xl font-bold text-[#141414]">
                   Focused Discovery
-                </h2>
+                </h3>
                 <p className="mt-3 text-sm leading-relaxed text-neutral-600">
                   We review your profile and share relevant openings across
                   MNCs, mid-sized companies, and growing startups based on your
@@ -100,9 +101,9 @@ export default function AboutPage() {
                 <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-[#D91414]">
                   <Users className="h-6 w-6" />
                 </div>
-                <h2 className="mt-5 text-xl font-bold text-[#141414]">
+                <h3 className="mt-5 text-xl font-bold text-[#141414]">
                   Direct Human Support
-                </h2>
+                </h3>
                 <p className="mt-3 text-sm leading-relaxed text-neutral-600">
                   No confusing portals or automated rejections. Reach out
                   directly to our team by email.
@@ -115,9 +116,9 @@ export default function AboutPage() {
           <ScrollReveal delay={150}>
             <div className="mt-16 flex flex-col items-center justify-between gap-6 rounded-2xl bg-[#141414] p-8 text-white sm:flex-row sm:p-10">
               <div>
-                <h3 className="text-2xl font-bold">
+                <h2 className="text-2xl font-bold">
                   Ready to explore your next role?
-                </h3>
+                </h2>
                 <p className="mt-1 text-sm text-neutral-300">
                   Share your CV with our team today — completely free.
                 </p>

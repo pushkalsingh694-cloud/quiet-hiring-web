@@ -1,9 +1,11 @@
+import { pageMetadata } from "@/seo";
 ﻿import PolicyPage from "@/components/PolicyPage";
 
-export const metadata = {
-  title: "Terms & Conditions | Quiet Hiring",
-  description: "How Quiet Hiring provides free job assistance and what to check before applying.",
-};
+export const metadata = pageMetadata(
+  "/terms-and-conditions",
+  "Terms & Conditions",
+  "How Quiet Hiring provides free job assistance and what to check before applying.",
+);
 
 export default function TermsPage() {
   return (

@@ -1,3 +1,4 @@
+import { pageMetadata } from "@/seo";
 import CareerGuide from "@/components/CareerGuide";
 import CareerScene from "@/components/CareerScene";
 import Link from "next/link";
@@ -73,12 +74,50 @@ const THREE_STEPS = [
   },
 ] as const;
 
+const faqs = [
+  {
+    q: "Do I have to pay any placement or registration fee?",
+    a: "No. Quiet Hiring's candidate job assistance is 100% free. We never charge candidates any fee.",
+  },
+  {
+    q: "How do I share my CV with Quiet Hiring?",
+    a: "Email your updated resume to quiethiring@gmail.com.",
+  },
+  {
+    q: "Which types of companies do you feature?",
+    a: "We share opportunities across MNCs, mid-sized companies, and growing startups depending on current openings.",
+  },
+  {
+    q: "Do I need to create an account on the website?",
+    a: "No account or login is required. You can connect directly with our team by email.",
+  },
+];
+
+export const metadata = pageMetadata(
+  "/",
+  "Free Job Assistance in India",
+  "Quiet Hiring helps job seekers in India find relevant openings, review their CV and prepare for interviews without registration or placement fees.",
+);
+
 export default function HomePage() {
   const featuredCompanies = COMPANIES.slice(0, 6);
 
   return (
     <div className="overflow-hidden bg-white">
-      {/* 1. HERO SECTION */}
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            mainEntity: faqs.map(({ q, a }) => ({
+              "@type": "Question",
+              name: q,
+              acceptedAnswer: { "@type": "Answer", text: a },
+            })),
+          }).replace(/</g, "\\u003c"),
+        }}
+      />
       <section className="relative bg-gradient-to-b from-neutral-50 via-white to-white pt-8 pb-16 sm:pt-12 sm:pb-20 lg:pt-14 lg:pb-24">
         <div className="pointer-events-none absolute -top-24 right-0 h-96 w-96 rounded-full bg-red-50/70 blur-3xl" />
         <div className="pointer-events-none absolute bottom-0 left-0 h-72 w-72 rounded-full bg-neutral-100/80 blur-3xl" />
@@ -93,8 +132,8 @@ export default function HomePage() {
               </div>
 
               <h1 className="animate-fade-in-up mt-6 text-4xl font-extrabold tracking-tight text-[#141414] sm:text-5xl lg:text-6xl">
-                Find your next role with{" "}
-                <span className="text-[#D91414]">a little help.</span>
+                Free job assistance{" "}
+                <span className="text-[#D91414]">in India</span>
               </h1>
 
               <p className="animate-fade-in-up mx-auto mt-6 max-w-2xl text-base leading-relaxed text-neutral-600 sm:text-lg lg:mx-0">
@@ -204,9 +243,9 @@ export default function HomePage() {
                   <span className="inline-block rounded-full bg-[#D91414] px-3.5 py-1 text-xs font-bold uppercase tracking-wider text-white">
                     Why Quiet Hiring
                   </span>
-                  <h3 className="mt-5 text-2xl font-extrabold sm:text-3xl">
+                  <h2 className="mt-5 text-2xl font-extrabold sm:text-3xl">
                     Independent Job Assistance You Can Trust
-                  </h3>
+                  </h2>
                   <p className="mt-3 text-sm leading-relaxed text-neutral-300">
                     We share job-related information and support candidates
                     through the opportunity discovery process. Our candidate job
@@ -498,24 +537,7 @@ export default function HomePage() {
           </ScrollReveal>
 
           <div className="mt-12 grid grid-cols-1 gap-6 md:grid-cols-2">
-            {[
-              {
-                q: "Do I have to pay any placement or registration fee?",
-                a: "No. Quiet Hiring's candidate job assistance is 100% free. We never charge candidates any fee.",
-              },
-              {
-                q: "How do I share my CV with Quiet Hiring?",
-                a: "Email your updated resume to quiethiring@gmail.com.",
-              },
-              {
-                q: "Which types of companies do you feature?",
-                a: "We share opportunities across MNCs, mid-sized companies, and growing startups depending on current openings.",
-              },
-              {
-                q: "Do I need to create an account on the website?",
-                a: "No account or login is required. You can connect directly with our team by email.",
-              },
-            ].map((faq, idx) => (
+            {faqs.map((faq, idx) => (
               <ScrollReveal key={faq.q} delay={idx * 80}>
                 <div className="card-hover h-full rounded-2xl border border-neutral-200 bg-white p-6">
                   <div className="flex items-start gap-3">

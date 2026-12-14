@@ -1,14 +1,15 @@
+import { pageMetadata } from "@/seo";
 import ContactForm from "@/components/ContactForm";
 import CareerScene from "@/components/CareerScene";
 import CareerGuide from "@/components/CareerGuide";
 import { MessageCircle, Mail, MapPin, Clock } from "lucide-react";
 import ScrollReveal from "@/components/ScrollReveal";
 
-export const metadata = {
-  title: "Contact Us | Quit Hiring",
-  description:
-    "Reach out to Quiet Hiring by email for free candidate job assistance.",
-};
+export const metadata = pageMetadata(
+  "/contact",
+  "Contact Quiet Hiring",
+  "Email your CV or prepare an enquiry for Quiet Hiring. Find contact details, support hours and information about free job assistance in India.",
+);
 
 export default function ContactPage() {
   return (
@@ -77,9 +78,9 @@ export default function ContactPage() {
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-[#D91414] transition-colors group-hover:bg-[#D91414] group-hover:text-white">
                     <MessageCircle className="h-6 w-6" />
                   </div>
-                  <h2 className="mt-5 text-xl font-bold text-[#141414]">
+                  <h3 className="mt-5 text-xl font-bold text-[#141414]">
                     Enquiry form
-                  </h2>
+                  </h3>
                   <p className="mt-2 text-sm text-neutral-600">
                     Tell us about your goals and prepare an email draft.
                   </p>
@@ -100,9 +101,9 @@ export default function ContactPage() {
                   <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-red-50 text-[#D91414] transition-colors group-hover:bg-[#D91414] group-hover:text-white">
                     <Mail className="h-6 w-6" />
                   </div>
-                  <h2 className="mt-5 text-xl font-bold text-[#141414]">
+                  <h3 className="mt-5 text-xl font-bold text-[#141414]">
                     Email Us
-                  </h2>
+                  </h3>
                   <p className="mt-2 text-sm text-neutral-600">
                     Send your resume and preferred job roles anytime.
                   </p>

@@ -1,9 +1,11 @@
+import { pageMetadata } from "@/seo";
 ﻿import PolicyPage from "@/components/PolicyPage";
 
-export const metadata = {
-  title: "Privacy Policy | Quiet Hiring",
-  description: "How the Quiet Hiring contact form works and what happens when you share an enquiry or CV.",
-};
+export const metadata = pageMetadata(
+  "/privacy-policy",
+  "Privacy Policy",
+  "How the Quiet Hiring contact form works and what happens when you share an enquiry or CV.",
+);
 
 export default function PrivacyPage() {
   return (

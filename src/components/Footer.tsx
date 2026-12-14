@@ -26,9 +26,9 @@ export default function Footer() {
 
           {/* Quick Links */}
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-white">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-white">
               Quick Links
-            </h3>
+            </h2>
             <ul className="mt-4 space-y-2.5 text-sm">
               {[
                 { href: "/", label: "Home" },
@@ -51,9 +51,9 @@ export default function Footer() {
 
           {/* Contact Info */}
           <div>
-            <h3 className="text-sm font-bold uppercase tracking-wider text-white">
+            <h2 className="text-sm font-bold uppercase tracking-wider text-white">
               Get in Touch
-            </h3>
+            </h2>
             <ul className="mt-4 space-y-3 text-sm">
               <li>
                 <a

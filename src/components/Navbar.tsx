@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useState, useEffect } from "react";
-import { Menu, X, MessageCircle } from "lucide-react";
+import { Menu, X } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 const NAV_LINKS = [
   { href: "/", label: "Home" },
@@ -72,13 +73,15 @@ export default function Navbar() {
 
         {/* Desktop CTA */}
         <div className="hidden items-center gap-3 md:flex">
-          <Link
-            href="/contact"
-            className="inline-flex items-center gap-2 rounded-full bg-[#D91414] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:bg-[#b30f0f] hover:shadow-md hover:-translate-y-0.5 active:translate-y-0"
+          <a
+            href="https://whatsapp.com/channel/0029VbC7L8GEwEjqdPReht1B"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 rounded-full bg-[#25D366] px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-all duration-300 hover:bg-[#1ebe57] hover:shadow-md hover:-translate-y-0.5 active:translate-y-0"
           >
-            <MessageCircle className="h-4 w-4" />
-            Contact Us
-          </Link>
+            <WhatsAppIcon className="h-4 w-4" />
+            WhatsApp Channel
+          </a>
         </div>
 
         {/* Mobile Menu Button */}
@@ -117,14 +120,16 @@ export default function Navbar() {
             );
           })}
           <div className="pt-2">
-            <Link
-              href="/contact"
+            <a
+              href="https://whatsapp.com/channel/0029VbC7L8GEwEjqdPReht1B"
+              target="_blank"
+              rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
-              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#D91414] px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#b30f0f]"
+              className="flex w-full items-center justify-center gap-2 rounded-full bg-[#25D366] px-5 py-3 text-sm font-semibold text-white shadow-sm hover:bg-[#1ebe57]"
             >
-              <MessageCircle className="h-4 w-4" />
-              Contact us
-            </Link>
+              <WhatsAppIcon className="h-4 w-4" />
+              WhatsApp Channel
+            </a>
           </div>
         </div>
       </div>

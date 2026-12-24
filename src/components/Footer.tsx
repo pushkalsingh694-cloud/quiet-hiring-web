@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { Mail, ArrowUpRight } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 export default function Footer() {
   return (
@@ -55,6 +56,17 @@ export default function Footer() {
               Get in Touch
             </h2>
             <ul className="mt-4 space-y-3 text-sm">
+              <li>
+                <a
+                  href="https://whatsapp.com/channel/0029VbC7L8GEwEjqdPReht1B"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-2.5 text-neutral-300 transition-colors hover:text-[#25D366]"
+                >
+                  <WhatsAppIcon className="h-4 w-4 text-[#25D366]" />
+                  WhatsApp Channel
+                </a>
+              </li>
               <li>
                 <a
                   href="mailto:quiethiring@gmail.com"

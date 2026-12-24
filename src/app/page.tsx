@@ -182,6 +182,28 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* 1.5. HIGHLIGHT STRIP */}
+      <div className="bg-[#141414] py-3.5 text-white">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-8 gap-y-2 px-4 text-xs font-bold uppercase tracking-wider sm:text-sm">
+          <span className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-[#D91414]" />
+            Zero Placement Fee
+          </span>
+          <span className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-[#D91414]" />
+            15+ Featured Organisations
+          </span>
+          <span className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-[#D91414]" />
+            Direct WhatsApp Support
+          </span>
+          <span className="flex items-center gap-2">
+            <span className="h-2 w-2 rounded-full bg-[#D91414]" />
+            100% Free Candidate Assistance
+          </span>
+        </div>
+      </div>
+
       {/* 2. BROWSE BY CATEGORY (4x2 Clean Grid) */}
       <section className="border-t border-neutral-100 bg-white py-16 sm:py-20">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

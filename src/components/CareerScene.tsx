@@ -1,8 +1,4 @@
-"use client";
-
 import Image from "next/image";
-import { Pause, Play } from "lucide-react";
-import { useState } from "react";
 
 const descriptions = {
   about: "An advisor and candidate work through goals, skills and suitable roles.",
@@ -35,13 +31,12 @@ export type Scene = keyof typeof descriptions;
 export default function CareerScene({ scene }: { scene: Scene }) {
   const hero = ["interview", "about", "companies", "contact"].includes(scene);
   const path = `/images/${scene}`;
-  const [paused, setPaused] = useState(false);
   return (
     <div className="relative mx-auto w-full max-w-xl overflow-hidden rounded-3xl shadow-lg shadow-orange-950/10">
       <picture>
         <source media="(prefers-reduced-motion: reduce)" srcSet={`${path}.webp`} />
         <Image
-          src={`${path}.${paused ? "webp" : "gif"}`}
+          src={`${path}.gif`}
           width={hero ? 800 : 480}
           height={hero ? 600 : 270}
           loading={hero ? "eager" : "lazy"}
@@ -50,14 +45,6 @@ export default function CareerScene({ scene }: { scene: Scene }) {
           alt={descriptions[scene]}
         />
       </picture>
-      <button
-        type="button"
-        className="absolute right-2 bottom-2 grid size-9 place-items-center rounded-full bg-white text-neutral-900 shadow hover:bg-red-50 motion-reduce:hidden"
-        aria-label={`${paused ? "Play" : "Pause"} ${scene} animation`}
-        onClick={() => setPaused(!paused)}
-      >
-        {paused ? <Play size={17} /> : <Pause size={17} />}
-      </button>
     </div>
   );
 }

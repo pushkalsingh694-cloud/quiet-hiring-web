@@ -7,6 +7,7 @@ export interface CompanyItem {
   industry: string;
   initials: string;
   accentColor: string;
+  logo?: string;
 }
 
 export const COMPANIES: CompanyItem[] = [
@@ -18,6 +19,7 @@ export const COMPANIES: CompanyItem[] = [
     industry: "IT & Consulting",
     initials: "TCS",
     accentColor: "#141414",
+    logo: "https://www.google.com/s2/favicons?domain=tcs.com&sz=128",
   },
   {
     id: "infosys",
@@ -26,6 +28,7 @@ export const COMPANIES: CompanyItem[] = [
     industry: "Technology Services",
     initials: "INF",
     accentColor: "#007CC3",
+    logo: "https://www.google.com/s2/favicons?domain=infosys.com&sz=128",
   },
   {
     id: "accenture",
@@ -34,6 +37,7 @@ export const COMPANIES: CompanyItem[] = [
     industry: "Global Consulting",
     initials: "ACN",
     accentColor: "#A100FF",
+    logo: "https://www.google.com/s2/favicons?domain=accenture.com&sz=128",
   },
   {
     id: "wipro",
@@ -42,6 +46,7 @@ export const COMPANIES: CompanyItem[] = [
     industry: "Digital & IT",
     initials: "WIP",
     accentColor: "#141414",
+    logo: "https://www.google.com/s2/favicons?domain=wipro.com&sz=128",
   },
   {
     id: "cognizant",
@@ -50,6 +55,7 @@ export const COMPANIES: CompanyItem[] = [
     industry: "IT & Engineering",
     initials: "CTS",
     accentColor: "#0033A0",
+    logo: "https://www.google.com/s2/favicons?domain=cognizant.com&sz=128",
   },
   {
     id: "capgemini",
@@ -58,6 +64,7 @@ export const COMPANIES: CompanyItem[] = [
     industry: "Consulting & Tech",
     initials: "CAP",
     accentColor: "#0070AD",
+    logo: "https://www.google.com/s2/favicons?domain=capgemini.com&sz=128",
   },
 
   // Mid-sized Companies
@@ -68,6 +75,7 @@ export const COMPANIES: CompanyItem[] = [
     industry: "SaaS & Cloud",
     initials: "ZOH",
     accentColor: "#D91414",
+    logo: "https://www.google.com/s2/favicons?domain=zoho.com&sz=128",
   },
   {
     id: "freshworks",
@@ -76,6 +84,7 @@ export const COMPANIES: CompanyItem[] = [
     industry: "Enterprise Software",
     initials: "FRW",
     accentColor: "#141414",
+    logo: "https://www.google.com/s2/favicons?domain=freshworks.com&sz=128",
   },
   {
     id: "persistent",
@@ -84,6 +93,7 @@ export const COMPANIES: CompanyItem[] = [
     industry: "Digital Engineering",
     initials: "PER",
     accentColor: "#D91414",
+    logo: "https://www.google.com/s2/favicons?domain=persistent.com&sz=128",
   },
   {
     id: "happiest-minds",
@@ -92,6 +102,7 @@ export const COMPANIES: CompanyItem[] = [
     industry: "IT & Analytics",
     initials: "HMT",
     accentColor: "#141414",
+    logo: "https://www.google.com/s2/favicons?domain=happiestminds.com&sz=128",
   },
   {
     id: "birlasoft",
@@ -100,6 +111,7 @@ export const COMPANIES: CompanyItem[] = [
     industry: "Enterprise IT",
     initials: "BSL",
     accentColor: "#D91414",
+    logo: "https://www.google.com/s2/favicons?domain=birlasoft.com&sz=128",
   },
 
   // Other Organisations / Startups
@@ -110,6 +122,7 @@ export const COMPANIES: CompanyItem[] = [
     industry: "FinTech",
     initials: "RZP",
     accentColor: "#0C2451",
+    logo: "https://www.google.com/s2/favicons?domain=razorpay.com&sz=128",
   },
   {
     id: "groww",
@@ -118,6 +131,7 @@ export const COMPANIES: CompanyItem[] = [
     industry: "WealthTech",
     initials: "GRW",
     accentColor: "#141414",
+    logo: "https://www.google.com/s2/favicons?domain=groww.in&sz=128",
   },
   {
     id: "meesho",
@@ -126,6 +140,7 @@ export const COMPANIES: CompanyItem[] = [
     industry: "E-Commerce",
     initials: "MSH",
     accentColor: "#D91414",
+    logo: "https://www.google.com/s2/favicons?domain=meesho.com&sz=128",
   },
   {
     id: "urban-company",
@@ -134,5 +149,6 @@ export const COMPANIES: CompanyItem[] = [
     industry: "Consumer Services",
     initials: "UC",
     accentColor: "#141414",
+    logo: "https://www.google.com/s2/favicons?domain=urbancompany.com&sz=128",
   },
 ];

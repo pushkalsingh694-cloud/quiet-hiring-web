@@ -8,12 +8,22 @@ export default function CompanyCard({ company }: { company: CompanyItem }) {
       <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-[#D91414] transition-transform duration-300 group-hover:scale-x-100" />
 
       <div className="flex items-start justify-between gap-4">
-        <div
-          className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold tracking-tight text-white shadow-sm transition-transform duration-300 group-hover:scale-110"
-          style={{ backgroundColor: company.accentColor }}
-        >
-          {company.initials}
-        </div>
+        {company.logo ? (
+          <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-neutral-100 bg-white p-1.5 shadow-sm transition-transform duration-300 group-hover:scale-110">
+            <img
+              src={company.logo}
+              alt={`${company.name} logo`}
+              className="h-full w-full object-contain"
+            />
+          </div>
+        ) : (
+          <div
+            className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl text-sm font-extrabold tracking-tight text-white shadow-sm transition-transform duration-300 group-hover:scale-110"
+            style={{ backgroundColor: company.accentColor }}
+          >
+            {company.initials}
+          </div>
+        )}
         <span className="inline-flex items-center rounded-full bg-neutral-100 px-2.5 py-1 text-[11px] font-semibold text-neutral-700 transition-colors group-hover:bg-red-50 group-hover:text-[#D91414]">
           {company.category}
         </span>

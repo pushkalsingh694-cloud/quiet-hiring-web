@@ -30,6 +30,7 @@ export default function WelcomeModal() {
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     setSubmitted(true);
+    window.open(WHATSAPP_CHANNEL_URL, "_blank", "noopener,noreferrer");
   };
 
   if (!open) return null;

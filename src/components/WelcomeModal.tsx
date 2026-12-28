@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState, FormEvent } from "react";
+import { usePathname } from "next/navigation";
 import { X, Send, CheckCircle2, Sparkles } from "lucide-react";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 
@@ -8,6 +9,7 @@ const WHATSAPP_CHANNEL_URL =
   "https://whatsapp.com/channel/0029VbC7L8GEwEjqdPReht1B";
 
 export default function WelcomeModal() {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [name, setName] = useState("");
@@ -15,21 +17,18 @@ export default function WelcomeModal() {
   const [role, setRole] = useState("");
 
   useEffect(() => {
-    const seen = localStorage.getItem("qh_welcome_seen");
-    if (!seen) {
-      const timer = setTimeout(() => setOpen(true), 700);
+    if (pathname === "/") {
+      const timer = setTimeout(() => setOpen(true), 600);
       return () => clearTimeout(timer);
     }
-  }, []);
+  }, [pathname]);
 
   const handleClose = () => {
-    localStorage.setItem("qh_welcome_seen", "true");
     setOpen(false);
   };
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    localStorage.setItem("qh_welcome_seen", "true");
     setSubmitted(true);
   };
 

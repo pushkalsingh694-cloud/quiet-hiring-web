@@ -4,6 +4,7 @@ import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
+import WelcomeModal from "@/components/WelcomeModal";
 
 export const metadata: Metadata = {
   metadataBase: origin ? new URL(origin) : undefined,
@@ -40,7 +41,7 @@ export default function RootLayout({
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
         <link
-          href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+          href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800&display=swap"
           rel="stylesheet"
         />
       </head>
@@ -60,6 +61,7 @@ export default function RootLayout({
           }}
         />
         <Navbar />
+        <WelcomeModal />
         <main className="flex-1">{children}</main>
         <Footer />
         {/* Floating WhatsApp Channel Button */}

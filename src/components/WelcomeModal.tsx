@@ -1,0 +1,163 @@
+"use client";
+
+import { useEffect, useState, FormEvent } from "react";
+import { X, Send, CheckCircle2, Sparkles } from "lucide-react";
+import WhatsAppIcon from "@/components/WhatsAppIcon";
+
+const WHATSAPP_CHANNEL_URL =
+  "https://whatsapp.com/channel/0029VbC7L8GEwEjqdPReht1B";
+
+export default function WelcomeModal() {
+  const [open, setOpen] = useState(false);
+  const [submitted, setSubmitted] = useState(false);
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const [role, setRole] = useState("");
+
+  useEffect(() => {
+    const seen = localStorage.getItem("qh_welcome_seen");
+    if (!seen) {
+      const timer = setTimeout(() => setOpen(true), 700);
+      return () => clearTimeout(timer);
+    }
+  }, []);
+
+  const handleClose = () => {
+    localStorage.setItem("qh_welcome_seen", "true");
+    setOpen(false);
+  };
+
+  const handleSubmit = (e: FormEvent) => {
+    e.preventDefault();
+    localStorage.setItem("qh_welcome_seen", "true");
+    setSubmitted(true);
+  };
+
+  if (!open) return null;
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm animate-fade-in-up"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="welcome-modal-title"
+    >
+      <div className="relative w-full max-w-md overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-2xl">
+        {/* Top Dark Header */}
+        <div className="relative bg-[#141414] px-6 py-5 text-white">
+          <button
+            type="button"
+            onClick={handleClose}
+            aria-label="Close modal"
+            className="absolute right-4 top-4 rounded-full p-1.5 text-neutral-400 transition-colors hover:bg-neutral-800 hover:text-white"
+          >
+            <X className="h-5 w-5" />
+          </button>
+
+          <div className="inline-flex items-center gap-1.5 rounded-full bg-[#D91414] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+            <Sparkles className="h-3 w-3" />
+            100% Free Job Assistance
+          </div>
+          <h2
+            id="welcome-modal-title"
+            className="mt-3 text-xl font-bold tracking-tight"
+          >
+            Looking for Your Next Job?
+          </h2>
+          <p className="mt-1 text-xs text-neutral-300">
+            Quick enquiry bhejein ya hamara WhatsApp Channel join karein —{" "}
+            <span className="font-semibold text-white">₹0 Placement Fee</span>.
+          </p>
+        </div>
+
+        {/* Body */}
+        <div className="p-6">
+          {submitted ? (
+            <div className="py-4 text-center">
+              <CheckCircle2 className="mx-auto h-12 w-12 text-[#25D366]" />
+              <h3 className="mt-3 text-lg font-bold text-[#141414]">
+                Thank You, {name || "Candidate"}!
+              </h3>
+              <p className="mt-1.5 text-xs text-neutral-600">
+                Aapki enquiry receive ho gayi hai. Daily job updates ke liye
+                neeche WhatsApp Channel zaroor join karein.
+              </p>
+            </div>
+          ) : (
+            <form onSubmit={handleSubmit} className="space-y-3.5">
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-neutral-700">
+                  Full Name *
+                </label>
+                <input
+                  type="text"
+                  required
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                  placeholder="e.g. Rahul Sharma"
+                  className="w-full rounded-xl border border-neutral-200 px-3.5 py-2.5 text-sm text-[#141414] outline-none transition-colors focus:border-[#D91414]"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-neutral-700">
+                  WhatsApp / Phone Number *
+                </label>
+                <input
+                  type="tel"
+                  required
+                  value={phone}
+                  onChange={(e) => setPhone(e.target.value)}
+                  placeholder="e.g. +91 98765 43210"
+                  className="w-full rounded-xl border border-neutral-200 px-3.5 py-2.5 text-sm text-[#141414] outline-none transition-colors focus:border-[#D91414]"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block text-xs font-semibold text-neutral-700">
+                  Preferred Job Role / City
+                </label>
+                <input
+                  type="text"
+                  value={role}
+                  onChange={(e) => setRole(e.target.value)}
+                  placeholder="e.g. IT Support, HR, Delhi NCR"
+                  className="w-full rounded-xl border border-neutral-200 px-3.5 py-2.5 text-sm text-[#141414] outline-none transition-colors focus:border-[#D91414]"
+                />
+              </div>
+
+              <button
+                type="submit"
+                className="flex w-full items-center justify-center gap-2 rounded-xl bg-[#D91414] px-4 py-2.5 text-sm font-bold text-white shadow-sm transition-all hover:bg-[#b30f0f]"
+              >
+                <Send className="h-4 w-4" />
+                Submit Free Enquiry
+              </button>
+            </form>
+          )}
+
+          {/* Divider */}
+          <div className="my-4 flex items-center gap-3">
+            <div className="h-px flex-1 bg-neutral-200" />
+            <span className="text-[11px] font-semibold uppercase tracking-wider text-neutral-400">
+              Instant Updates
+            </span>
+            <div className="h-px flex-1 bg-neutral-200" />
+          </div>
+
+          {/* WhatsApp Channel Join Button */}
+          <a
+            href={WHATSAPP_CHANNEL_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={handleClose}
+            className="flex w-full items-center justify-center gap-2.5 rounded-xl bg-[#25D366] px-4 py-3 text-sm font-bold text-white shadow-md shadow-green-600/20 transition-all hover:bg-[#1ebe57]"
+          >
+            <WhatsAppIcon className="h-5 w-5" />
+            Join Official WhatsApp Channel
+          </a>
+        </div>
+      </div>
+    </div>
+  );
+}

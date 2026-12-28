@@ -17,6 +17,10 @@ export default function WelcomeModal() {
   const [role, setRole] = useState("");
 
   useEffect(() => {
+    if (typeof window !== "undefined") {
+      window.history.scrollRestoration = "manual";
+      window.scrollTo(0, 0);
+    }
     if (pathname === "/") {
       const timer = setTimeout(() => setOpen(true), 600);
       return () => clearTimeout(timer);

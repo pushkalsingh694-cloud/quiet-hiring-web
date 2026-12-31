@@ -20,6 +20,11 @@ export default function WelcomeModal() {
   const [modalImageUrl, setModalImageUrl] = useState("");
   const [modalMode, setModalMode] = useState<"form" | "banner">("form");
   const [modalAspect, setModalAspect] = useState<"horizontal" | "vertical">("horizontal");
+  const [modalBadge, setModalBadge] = useState("100% Free Job Assistance");
+  const [modalTitle, setModalTitle] = useState("Looking for Your Next Job?");
+  const [modalSubtitle, setModalSubtitle] = useState(
+    "Quick enquiry bhejein ya hamara WhatsApp Channel join karein — ₹0 Placement Fee."
+  );
 
   useEffect(() => {
     if (typeof window !== "undefined") {
@@ -32,6 +37,9 @@ export default function WelcomeModal() {
         if (data?.modalImageUrl) setModalImageUrl(data.modalImageUrl);
         if (data?.modalMode) setModalMode(data.modalMode);
         if (data?.modalAspect) setModalAspect(data.modalAspect);
+        if (data?.modalBadge) setModalBadge(data.modalBadge);
+        if (data?.modalTitle) setModalTitle(data.modalTitle);
+        if (data?.modalSubtitle) setModalSubtitle(data.modalSubtitle);
       })
       .catch(() => { })
       .finally(() => setSettingsLoaded(true));
@@ -131,17 +139,16 @@ export default function WelcomeModal() {
 
           <div className="inline-flex items-center gap-1.5 rounded-full bg-[#D91414] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
             <Sparkles className="h-3 w-3" />
-            100% Free Job Assistance
+            {modalBadge}
           </div>
           <h2
             id="welcome-modal-title"
             className="mt-3 text-xl font-bold tracking-tight"
           >
-            Looking for Your Next ?
+            {modalTitle}
           </h2>
           <p className="mt-1 text-xs text-neutral-300">
-            Quick enquiry bhejein ya hamara WhatsApp Channel join karein —{" "}
-            <span className="font-semibold text-white">₹0 Placement Fee</span>.
+            {modalSubtitle}
           </p>
         </div>
 

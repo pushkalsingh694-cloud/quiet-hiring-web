@@ -1,7 +1,7 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
-import { Copy, Mail } from "lucide-react";
+import { Copy, Send } from "lucide-react";
 
 const field = "mt-2 block w-full rounded-xl border border-neutral-300 bg-white px-4 py-3 text-base font-normal focus:outline-2 focus:outline-red-600";
 
@@ -33,8 +33,22 @@ export default function ContactForm() {
       return;
     }
 
-    setStatus("Send the draft in your email app. If it did not open, copy your enquiry and email quiethiring@gmail.com.");
-    window.location.href = `mailto:quiethiring@gmail.com?subject=${encodeURIComponent(value("topic"))}&body=${encodeURIComponent(body)}`;
+    try {
+      await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/enquiries`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name: value("name"),
+          phone: value("phone") || value("email"),
+          role: `${value("topic")} — ${value("message")}`,
+        }),
+      });
+      setStatus("Thank you! Aapki enquiry submit ho gayi hai aur Admin Panel par pahunch gayi hai.");
+      form.reset();
+    } catch {
+      setStatus("Send the draft in your email app. If it did not open, copy your enquiry and email quiethiring@gmail.com.");
+      window.location.href = `mailto:quiethiring@gmail.com?subject=${encodeURIComponent(value("topic"))}&body=${encodeURIComponent(body)}`;
+    }
   }
 
   return (
@@ -67,7 +81,7 @@ export default function ContactForm() {
       </label>
       <div className="flex flex-wrap gap-3 sm:col-span-2">
         <button type="submit" className="inline-flex items-center gap-2 rounded-full bg-[#D91414] px-6 py-3 text-white hover:bg-red-800">
-          <Mail size={18} /> Open email draft
+          <Send size={18} /> Submit Enquiry
         </button>
         <button type="submit" id="copy-enquiry" className="inline-flex items-center gap-2 rounded-full border border-neutral-300 px-5 py-3 hover:bg-neutral-50">
           <Copy size={17} /> Copy enquiry

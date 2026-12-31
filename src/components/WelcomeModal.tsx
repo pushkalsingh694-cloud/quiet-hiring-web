@@ -3,6 +3,7 @@
 import { useEffect, useState, FormEvent } from "react";
 import { usePathname } from "next/navigation";
 import { X, Send, CheckCircle2, Sparkles } from "lucide-react";
+import confetti from "canvas-confetti";
 import WhatsAppIcon from "@/components/WhatsAppIcon";
 
 const WHATSAPP_CHANNEL_URL =
@@ -15,12 +16,23 @@ export default function WelcomeModal() {
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [role, setRole] = useState("");
+  const [modalImageUrl, setModalImageUrl] = useState("");
+  const [modalMode, setModalMode] = useState<"form" | "banner">("form");
+  const [modalAspect, setModalAspect] = useState<"horizontal" | "vertical">("horizontal");
 
   useEffect(() => {
     if (typeof window !== "undefined") {
       window.history.scrollRestoration = "manual";
       window.scrollTo(0, 0);
     }
+    fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/settings`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data?.modalImageUrl) setModalImageUrl(data.modalImageUrl);
+        if (data?.modalMode) setModalMode(data.modalMode);
+        if (data?.modalAspect) setModalAspect(data.modalAspect);
+      })
+      .catch(() => {});
     if (pathname === "/") {
       const timer = setTimeout(() => setOpen(true), 600);
       return () => clearTimeout(timer);
@@ -31,22 +43,68 @@ export default function WelcomeModal() {
     setOpen(false);
   };
 
-  const handleSubmit = (e: FormEvent) => {
+  const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
+    try {
+      await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/enquiries`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name, phone, role }),
+      });
+    } catch {
+      // Proceed even if backend is offline
+    }
     setSubmitted(true);
     window.open(WHATSAPP_CHANNEL_URL, "_blank", "noopener,noreferrer");
   };
+
+  useEffect(() => {
+    if (open && modalMode === "banner") {
+      const end = Date.now() + 1800;
+      const colors = ["#D91414", "#FFD700", "#25D366", "#FFFFFF", "#FF4D4D"];
+      (function frame() {
+        confetti({
+          particleCount: 4,
+          angle: 60,
+          spread: 65,
+          origin: { x: 0, y: 0.7 },
+          colors,
+          zIndex: 60,
+        });
+        confetti({
+          particleCount: 4,
+          angle: 120,
+          spread: 65,
+          origin: { x: 1, y: 0.7 },
+          colors,
+          zIndex: 60,
+        });
+        if (Date.now() < end) requestAnimationFrame(frame);
+      })();
+    }
+  }, [open, modalMode]);
 
   if (!open) return null;
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-sm animate-fade-in-up"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/65 p-4 backdrop-blur-sm"
       role="dialog"
       aria-modal="true"
       aria-labelledby="welcome-modal-title"
     >
-      <div className="relative w-full max-w-md overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-2xl">
+      {modalMode === "banner" && (
+        <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden">
+          <div className="absolute -top-20 left-1/4 h-80 w-80 animate-pulse rounded-full bg-[#D91414]/35 blur-3xl" />
+          <div className="absolute -bottom-20 right-1/4 h-80 w-80 animate-pulse rounded-full bg-amber-400/30 blur-3xl" />
+          <div className="absolute top-1/3 right-10 h-64 w-64 animate-pulse rounded-full bg-[#25D366]/25 blur-3xl" />
+        </div>
+      )}
+      <div
+        className={`animate-modal-zoom relative z-[60] w-full overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-2xl max-h-[90vh] overflow-y-auto ${
+          modalMode === "banner" ? "max-w-xl" : "max-w-md"
+        }`}
+      >
         {/* Top Dark Header */}
         <div className="relative bg-[#141414] px-6 py-5 text-white">
           <button
@@ -76,7 +134,22 @@ export default function WelcomeModal() {
 
         {/* Body */}
         <div className="p-6">
-          {submitted ? (
+          {modalImageUrl && (
+            <img
+              src={modalImageUrl}
+              alt="Quiet Hiring Announcement"
+              className={`mb-4 w-full rounded-2xl border border-neutral-100 bg-neutral-50 ${
+                modalMode === "banner"
+                  ? modalAspect === "vertical"
+                    ? "max-h-[480px] object-contain"
+                    : "aspect-video object-cover"
+                  : modalAspect === "vertical"
+                  ? "max-h-[360px] object-contain"
+                  : "h-40 object-cover"
+              }`}
+            />
+          )}
+          {modalMode === "banner" ? null : submitted ? (
             <div className="py-4 text-center">
               <CheckCircle2 className="mx-auto h-12 w-12 text-[#25D366]" />
               <h3 className="mt-3 text-lg font-bold text-[#141414]">

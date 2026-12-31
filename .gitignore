@@ -39,3 +39,10 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# backend & admin
+backend/node_modules/
+backend/uploads/
+backend/data/
+admin/node_modules/
+admin/dist/

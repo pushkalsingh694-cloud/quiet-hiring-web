@@ -17,10 +17,25 @@ export default function Navbar() {
   const pathname = usePathname();
   const [mobileOpen, setMobileOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [marquee, setMarquee] = useState({
+    enabled: true,
+    text: "100% Free Candidate Job Assistance • Zero Placement Fee • Join Our Official WhatsApp Channel for Daily Job Updates!",
+  });
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
     window.addEventListener("scroll", onScroll, { passive: true });
+    fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/settings`)
+      .then((r) => (r.ok ? r.json() : null))
+      .then((data) => {
+        if (data) {
+          setMarquee({
+            enabled: data.marqueeEnabled ?? true,
+            text: data.marqueeText || marquee.text,
+          });
+        }
+      })
+      .catch(() => {});
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
@@ -32,6 +47,11 @@ export default function Navbar() {
           : "border-b border-neutral-100"
       }`}
     >
+      {marquee.enabled && marquee.text && (
+        <div className="bg-[#141414] py-1.5 text-xs font-semibold text-white">
+          <marquee scrollamount="5">{marquee.text}</marquee>
+        </div>
+      )}
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
         {/* Brand Logo */}
         <Link

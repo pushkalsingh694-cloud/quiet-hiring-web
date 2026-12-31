@@ -124,7 +124,7 @@ export default function WelcomeModal() {
             id="welcome-modal-title"
             className="mt-3 text-xl font-bold tracking-tight"
           >
-            Looking for Your Next Job?
+            Looking for Your Next mayank?
           </h2>
           <p className="mt-1 text-xs text-neutral-300">
             Quick enquiry bhejein ya hamara WhatsApp Channel join karein —{" "}

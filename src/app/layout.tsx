@@ -8,9 +8,23 @@ import WelcomeModal from "@/components/WelcomeModal";
 
 export const metadata: Metadata = {
   metadataBase: origin ? new URL(origin) : undefined,
-  title: "Quiet Hiring | Free Job Assistance & Career Opportunities",
+  title: "Quiet Hiring | Free Job Assistance & Career Opportunities in India",
   description:
-    "Quiet Hiring helps candidates discover job opportunities and connect with hiring organisations without charging any placement fee.",
+    "Quiet Hiring helps candidates across India (Delhi NCR, Mumbai, Bengaluru, Hyderabad, Pune & Remote) discover job opportunities and connect with hiring organisations with zero placement fee.",
+  keywords: [
+    "Quiet Hiring",
+    "free job assistance India",
+    "zero placement fee jobs",
+    "MNC jobs India",
+    "fresher jobs Delhi NCR",
+    "IT jobs Bengaluru",
+    "job opportunities Mumbai",
+    "career guidance India",
+    "free job consultancy",
+    "startup jobs India",
+  ],
+  authors: [{ name: "Quiet Hiring" }],
+  robots: { index: true, follow: true },
   icons: {
     icon: "/images/favicon.jpg",
   },

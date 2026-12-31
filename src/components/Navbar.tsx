@@ -51,8 +51,8 @@ export default function Navbar() {
         <div className="bg-[#141414] py-1.5 text-xs font-semibold text-white">
           <marquee
             scrollamount="5"
-            onMouseEnter={(e) => (e.currentTarget as unknown as { stop: () => void }).stop()}
-            onMouseLeave={(e) => (e.currentTarget as unknown as { start: () => void }).start()}
+            onMouseEnter={(e: React.MouseEvent<HTMLElement>) => (e.currentTarget as unknown as { stop: () => void }).stop()}
+            onMouseLeave={(e: React.MouseEvent<HTMLElement>) => (e.currentTarget as unknown as { start: () => void }).start()}
           >
             {marquee.text}
           </marquee>

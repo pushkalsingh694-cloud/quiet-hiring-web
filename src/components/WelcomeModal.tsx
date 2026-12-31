@@ -30,6 +30,7 @@ export default function WelcomeModal() {
     if (typeof window !== "undefined") {
       window.history.scrollRestoration = "manual";
       window.scrollTo(0, 0);
+      if (pathname === "/") setOpen(true);
       const cached = localStorage.getItem("qh_settings_cache");
       if (cached) {
         try {

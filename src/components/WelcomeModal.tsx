@@ -30,16 +30,34 @@ export default function WelcomeModal() {
     if (typeof window !== "undefined") {
       window.history.scrollRestoration = "manual";
       window.scrollTo(0, 0);
+      const cached = localStorage.getItem("qh_settings_cache");
+      if (cached) {
+        try {
+          const data = JSON.parse(cached);
+          if (data?.modalImageUrl) setModalImageUrl(data.modalImageUrl);
+          if (data?.modalMode) setModalMode(data.modalMode);
+          if (data?.modalAspect) setModalAspect(data.modalAspect);
+          if (data?.modalBadge) setModalBadge(data.modalBadge);
+          if (data?.modalTitle) setModalTitle(data.modalTitle);
+          if (data?.modalSubtitle) setModalSubtitle(data.modalSubtitle);
+          if (pathname === "/") setOpen(true);
+        } catch {}
+      }
     }
     fetch("https://quiet-hiring-backend.onrender.com/api/settings")
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
-        if (data?.modalImageUrl) setModalImageUrl(data.modalImageUrl);
-        if (data?.modalMode) setModalMode(data.modalMode);
-        if (data?.modalAspect) setModalAspect(data.modalAspect);
-        if (data?.modalBadge) setModalBadge(data.modalBadge);
-        if (data?.modalTitle) setModalTitle(data.modalTitle);
-        if (data?.modalSubtitle) setModalSubtitle(data.modalSubtitle);
+        if (data) {
+          try {
+            localStorage.setItem("qh_settings_cache", JSON.stringify(data));
+          } catch {}
+          if (data.modalImageUrl) setModalImageUrl(data.modalImageUrl);
+          if (data.modalMode) setModalMode(data.modalMode);
+          if (data.modalAspect) setModalAspect(data.modalAspect);
+          if (data.modalBadge) setModalBadge(data.modalBadge);
+          if (data.modalTitle) setModalTitle(data.modalTitle);
+          if (data.modalSubtitle) setModalSubtitle(data.modalSubtitle);
+        }
       })
       .catch(() => { })
       .finally(() => setSettingsLoaded(true));
@@ -47,8 +65,7 @@ export default function WelcomeModal() {
 
   useEffect(() => {
     if (pathname === "/" && settingsLoaded) {
-      const timer = setTimeout(() => setOpen(true), 250);
-      return () => clearTimeout(timer);
+      setOpen(true);
     }
   }, [pathname, settingsLoaded]);
 

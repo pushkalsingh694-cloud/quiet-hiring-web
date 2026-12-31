@@ -33,7 +33,7 @@ export default function WelcomeModal() {
         if (data?.modalMode) setModalMode(data.modalMode);
         if (data?.modalAspect) setModalAspect(data.modalAspect);
       })
-      .catch(() => {})
+      .catch(() => { })
       .finally(() => setSettingsLoaded(true));
   }, [pathname]);
 
@@ -115,9 +115,8 @@ export default function WelcomeModal() {
         </>
       )}
       <div
-        className={`animate-modal-zoom relative z-[60] w-full overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-2xl max-h-[90vh] overflow-y-auto ${
-          modalMode === "banner" ? "max-w-xl" : "max-w-md"
-        }`}
+        className={`animate-modal-zoom relative z-[60] w-full overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-2xl max-h-[90vh] overflow-y-auto ${modalMode === "banner" ? "max-w-xl" : "max-w-md"
+          }`}
       >
         {/* Top Dark Header */}
         <div className="relative bg-[#141414] px-6 py-5 text-white">
@@ -138,7 +137,7 @@ export default function WelcomeModal() {
             id="welcome-modal-title"
             className="mt-3 text-xl font-bold tracking-tight"
           >
-            Looking for Your Next mayank?
+            Looking for Your Next ?
           </h2>
           <p className="mt-1 text-xs text-neutral-300">
             Quick enquiry bhejein ya hamara WhatsApp Channel join karein —{" "}
@@ -152,15 +151,14 @@ export default function WelcomeModal() {
             <img
               src={modalImageUrl}
               alt="Quiet Hiring Announcement"
-              className={`mb-4 w-full rounded-2xl border border-neutral-100 bg-neutral-50 ${
-                modalMode === "banner"
+              className={`mb-4 w-full rounded-2xl border border-neutral-100 bg-neutral-50 ${modalMode === "banner"
                   ? modalAspect === "vertical"
                     ? "max-h-[480px] object-contain"
                     : "aspect-video object-cover"
                   : modalAspect === "vertical"
-                  ? "max-h-[360px] object-contain"
-                  : "h-40 object-cover"
-              }`}
+                    ? "max-h-[360px] object-contain"
+                    : "h-40 object-cover"
+                }`}
             />
           )}
           {modalMode === "banner" ? null : submitted ? (

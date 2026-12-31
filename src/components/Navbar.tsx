@@ -49,7 +49,13 @@ export default function Navbar() {
     >
       {marquee.enabled && marquee.text && (
         <div className="bg-[#141414] py-1.5 text-xs font-semibold text-white">
-          <marquee scrollamount="5">{marquee.text}</marquee>
+          <marquee
+            scrollamount="5"
+            onMouseEnter={(e) => (e.currentTarget as unknown as { stop: () => void }).stop()}
+            onMouseLeave={(e) => (e.currentTarget as unknown as { start: () => void }).start()}
+          >
+            {marquee.text}
+          </marquee>
         </div>
       )}
       <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">

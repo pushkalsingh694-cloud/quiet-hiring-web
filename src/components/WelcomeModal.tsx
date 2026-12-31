@@ -155,9 +155,11 @@ export default function WelcomeModal() {
             <X className="h-5 w-5" />
           </button>
 
-          <div className="inline-flex items-center gap-1.5 rounded-full bg-[#D91414] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
-            <Sparkles className="h-3 w-3" />
-            {modalBadge}
+          <div className="pr-10">
+            <div className="inline-flex items-center gap-1.5 rounded-full bg-[#D91414] px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-white">
+              <Sparkles className="h-3 w-3 shrink-0" />
+              <span>{modalBadge}</span>
+            </div>
           </div>
           <h2
             id="welcome-modal-title"

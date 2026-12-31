@@ -34,7 +34,7 @@ export default function ContactForm() {
     }
 
     try {
-      await fetch(`${process.env.NEXT_PUBLIC_API_URL || "https://quiet-hiring-backend.onrender.com"}/api/enquiries`, {
+      await fetch("https://quiet-hiring-backend.onrender.com/api/enquiries", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({

@@ -25,7 +25,7 @@ export default function WelcomeModal() {
       window.history.scrollRestoration = "manual";
       window.scrollTo(0, 0);
     }
-    fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/settings`)
+    fetch(`${process.env.NEXT_PUBLIC_API_URL || "https://quiet-hiring-backend.onrender.com"}/api/settings`)
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (data?.modalImageUrl) setModalImageUrl(data.modalImageUrl);
@@ -46,7 +46,7 @@ export default function WelcomeModal() {
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
     try {
-      await fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/enquiries`, {
+      await fetch(`${process.env.NEXT_PUBLIC_API_URL || "https://quiet-hiring-backend.onrender.com"}/api/enquiries`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ name, phone, role }),

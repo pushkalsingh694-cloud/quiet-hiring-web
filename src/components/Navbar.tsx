@@ -25,7 +25,7 @@ export default function Navbar() {
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
     window.addEventListener("scroll", onScroll, { passive: true });
-    fetch(`${process.env.NEXT_PUBLIC_API_URL || "http://localhost:5000"}/api/settings`)
+    fetch(`${process.env.NEXT_PUBLIC_API_URL || "https://quiet-hiring-backend.onrender.com"}/api/settings`)
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (data) {

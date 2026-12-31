@@ -1,18 +1,23 @@
+"use client";
+
+import { useState } from "react";
 import { CompanyItem } from "@/data/companies";
 import { Building2 } from "lucide-react";
 
 export default function CompanyCard({ company }: { company: CompanyItem }) {
+  const [imgError, setImgError] = useState(false);
   return (
     <div className="group card-hover relative flex flex-col justify-between overflow-hidden rounded-2xl border border-neutral-200 bg-white p-6">
       {/* Top red accent bar that slides in on hover */}
       <span className="absolute inset-x-0 top-0 h-1 origin-left scale-x-0 bg-[#D91414] transition-transform duration-300 group-hover:scale-x-100" />
 
       <div className="flex items-start justify-between gap-4">
-        {company.logo ? (
+        {company.logo && !imgError ? (
           <div className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-neutral-100 bg-white p-1.5 shadow-sm transition-transform duration-300 group-hover:scale-110">
             <img
               src={company.logo}
               alt={`${company.name} logo`}
+              onError={() => setImgError(true)}
               className="h-full w-full object-contain"
             />
           </div>

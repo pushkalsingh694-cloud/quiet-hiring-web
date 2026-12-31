@@ -12,6 +12,7 @@ const WHATSAPP_CHANNEL_URL =
 export default function WelcomeModal() {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
+  const [settingsLoaded, setSettingsLoaded] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -32,12 +33,16 @@ export default function WelcomeModal() {
         if (data?.modalMode) setModalMode(data.modalMode);
         if (data?.modalAspect) setModalAspect(data.modalAspect);
       })
-      .catch(() => {});
-    if (pathname === "/") {
-      const timer = setTimeout(() => setOpen(true), 600);
+      .catch(() => {})
+      .finally(() => setSettingsLoaded(true));
+  }, [pathname]);
+
+  useEffect(() => {
+    if (pathname === "/" && settingsLoaded) {
+      const timer = setTimeout(() => setOpen(true), 250);
       return () => clearTimeout(timer);
     }
-  }, [pathname]);
+  }, [pathname, settingsLoaded]);
 
   const handleClose = () => {
     setOpen(false);
@@ -94,11 +99,20 @@ export default function WelcomeModal() {
       aria-labelledby="welcome-modal-title"
     >
       {modalMode === "banner" && (
-        <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden">
-          <div className="absolute -top-20 left-1/4 h-80 w-80 animate-pulse rounded-full bg-[#D91414]/35 blur-3xl" />
-          <div className="absolute -bottom-20 right-1/4 h-80 w-80 animate-pulse rounded-full bg-amber-400/30 blur-3xl" />
-          <div className="absolute top-1/3 right-10 h-64 w-64 animate-pulse rounded-full bg-[#25D366]/25 blur-3xl" />
-        </div>
+        <>
+          <div className="pointer-events-none fixed inset-0 z-50 overflow-hidden">
+            <div className="absolute -top-20 left-1/4 h-80 w-80 animate-pulse rounded-full bg-[#D91414]/35 blur-3xl" />
+            <div className="absolute -bottom-20 right-1/4 h-80 w-80 animate-pulse rounded-full bg-amber-400/30 blur-3xl" />
+            <div className="absolute top-1/3 right-10 h-64 w-64 animate-pulse rounded-full bg-[#25D366]/25 blur-3xl" />
+          </div>
+          {/* Left & Right Party Popper Cannons */}
+          <div className="pointer-events-none fixed bottom-6 left-6 z-[60] hidden text-5xl drop-shadow-lg sm:block animate-bounce">
+            🎉
+          </div>
+          <div className="pointer-events-none fixed bottom-6 right-6 z-[60] hidden text-5xl drop-shadow-lg sm:block -scale-x-100 animate-bounce">
+            🎉
+          </div>
+        </>
       )}
       <div
         className={`animate-modal-zoom relative z-[60] w-full overflow-hidden rounded-3xl border border-neutral-200 bg-white shadow-2xl max-h-[90vh] overflow-y-auto ${
